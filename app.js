@@ -1,0 +1,14 @@
+const playButton=document.querySelector("#play-button");
+let playing=false;
+playButton.addEventListener("click",()=>{playing=!playing;playButton.textContent=playing?"Ⅱ":"▶";playButton.setAttribute("aria-label",playing?"Pause":"Abspielen");document.querySelectorAll(".bar").forEach(bar=>bar.style.animationPlayState=playing?"running":"paused")});
+const bars=document.querySelector("#visualizer");
+for(let i=0;i<76;i++){const bar=document.createElement("i");bar.className="bar";bar.style.setProperty("--h",`${8+Math.round(Math.abs(Math.sin(i*.47)*Math.cos(i*.13))*22)}px`);bar.style.setProperty("--speed",`${.55+(i%7)*.13}s`);bar.style.setProperty("--delay",`${(i%11)*-.09}s`);bars.appendChild(bar)}
+document.querySelectorAll(".nav-item").forEach(item=>item.addEventListener("click",()=>{document.querySelectorAll(".nav-item").forEach(nav=>nav.classList.remove("active"));item.classList.add("active");const page=item.dataset.page;if(page!=="home")showToast(`${page[0].toUpperCase()+page.slice(1)} is coming soon`)}));
+document.querySelector("#like-button").addEventListener("click",e=>{const liked=e.currentTarget.classList.toggle("liked");e.currentTarget.textContent=liked?"♥":"♡";e.currentTarget.style.color=liked?"#e5e8ed":""});
+document.querySelector("#lyrics-source").addEventListener("click",()=>showToast("Lyrics are demo content. A licensed lyrics source is not connected yet."));
+document.querySelector("#next-button").addEventListener("click",()=>showToast("Spotify is not connected yet."));
+document.querySelector("#previous-button").addEventListener("click",()=>showToast("Spotify is not connected yet."));
+document.querySelector("#seek-bar").addEventListener("input",e=>{const seconds=Math.round(243*Number(e.target.value)/100);document.querySelector("#current-time").textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")}`});
+function showToast(message){let toast=document.querySelector(".toast");if(!toast){toast=document.createElement("div");toast.className="toast";document.body.appendChild(toast)}toast.textContent=message;toast.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),2400)}
+const toastStyle=document.createElement("style");toastStyle.textContent=".toast{position:fixed;z-index:10;bottom:24px;left:50%;transform:translate(-50%,12px);padding:11px 16px;border:1px solid #ffffff22;border-radius:30px;background:#202329;color:#dfe2e8;font-size:11px;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 8px 30px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}.icon-button.liked{color:#e5e8ed}";document.head.appendChild(toastStyle);
+// This first milestone is a visual prototype. Playback and lyrics are not connected to Spotify yet.
