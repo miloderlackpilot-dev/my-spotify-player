@@ -2,7 +2,7 @@ const playButton=document.querySelector("#play-button");
 let playing=false;
 playButton.addEventListener("click",()=>{playing=!playing;playButton.textContent=playing?"Ⅱ":"▶";playButton.setAttribute("aria-label",playing?"Pause":"Abspielen");document.querySelectorAll(".bar").forEach(bar=>bar.style.animationPlayState=playing?"running":"paused")});
 const bars=document.querySelector("#visualizer");
-for(let i=0;i<76;i++){const bar=document.createElement("i");bar.className="bar";bar.style.setProperty("--h",`${8+Math.round(Math.abs(Math.sin(i*.47)*Math.cos(i*.13))*22)}px`);bar.style.setProperty("--speed",`${.55+(i%7)*.13}s`);bar.style.setProperty("--delay",`${(i%11)*-.09}s`);bars.appendChild(bar)}
+for(let i=0;i<48;i++){const bar=document.createElement("i");bar.className="bar";bar.style.setProperty("--h",`${5+Math.round(Math.abs(Math.sin(i*.47)*Math.cos(i*.13))*15)}px`);bar.style.setProperty("--speed",`${1.1+(i%7)*.18}s`);bar.style.setProperty("--delay",`${(i%11)*-.09}s`);bars.appendChild(bar)}
 document.querySelectorAll(".nav-item").forEach(item=>item.addEventListener("click",()=>{document.querySelectorAll(".nav-item").forEach(nav=>nav.classList.remove("active"));item.classList.add("active");const page=item.dataset.page;if(page!=="home")showToast(`${page[0].toUpperCase()+page.slice(1)} is coming soon`)}));
 document.querySelector("#like-button").addEventListener("click",e=>{const liked=e.currentTarget.classList.toggle("liked");e.currentTarget.textContent=liked?"♥":"♡";e.currentTarget.style.color=liked?"#e5e8ed":""});
 document.querySelector("#lyrics-source").addEventListener("click",()=>showToast("Lyrics are demo content. A licensed lyrics source is not connected yet."));
