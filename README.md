@@ -1,42 +1,38 @@
 # SONORA
 
-An iPad-first music companion interface with a dark silver glass aesthetic.
+SONORA is a desktop-first music companion prototype for Windows, inspired by the dark Liquid Glass visual language of Vitrine. It is an independent companion interface, not a Spotify client replacement.
 
-## Current milestone
+## Current experience
 
-This repository currently contains the visual prototype:
-- Landscape-friendly iPad layout
-- Compact vinyl and track information at the top
-- Lyrics area in the center
-- Artist information side panel
-- Playback control mockup and animated stereo-style visualizer
-- Responsive mobile layout
+- Desktop workspace with glass sidebar, contextual player rail and persistent playback dock
+- Responsive layout for smaller screens
+- Always-visible lyrics preview area (provider integration still pending)
+- Search with genre filters
+- Local liked-tracks library
+- Queue management and track selection
+- Accent color, glass material and visualizer preferences
+- Keyboard shortcuts: Space (play/pause), Alt + Arrow keys (track navigation), Ctrl + K (search)
 
-**Important:** The current player, lyrics, track details and visualizer are demo UI. Spotify authentication, playback, live metadata and a licensed lyrics provider are not connected yet.
+## Current limitations
+
+The interface currently runs in demo mode. Spotify OAuth, live playback, personal Spotify library and synchronized lyrics are not connected. Playback controls demonstrate the intended UI and do not start audio. A licensed lyrics provider is required before displaying commercial song lyrics.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with any static web server.
+Open `index.html` in a modern browser, or serve this folder with a static web server.
 
-## Publish with GitHub Pages
+## Next engineering milestones
 
-1. Open repository **Settings**.
-2. Select **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**.
-5. Save, then open the published URL shown on the Pages screen.
+1. Package the web interface as a Windows desktop app (Electron or Tauri).
+2. Add Spotify Authorization Code with PKCE and use only supported Spotify APIs / playback capabilities.
+3. Connect current-track metadata and playback state.
+4. Integrate a properly licensed lyrics provider.
+5. Add automated UI and accessibility checks.
 
-## Next milestones
-
-1. Verify the layout on iPad Safari in landscape.
-2. Add Spotify OAuth using Authorization Code with PKCE. Never put a client secret in frontend code.
-3. Connect Spotify Web API and Web Playback SDK.
-4. Evaluate a properly licensed lyrics provider.
-
-Spotify's Web Playback SDK supports iOS browsers but has autoplay and playback-transfer limitations. See the [official getting started guide](https://developer.spotify.com/documentation/web-playback-sdk/tutorials/getting-started).
+Never place a Spotify client secret in frontend code. Review Spotify's current developer terms and API requirements before implementing playback or lyrics features.
 
 ## Project structure
 
-- `index.html` page structure
-- `styles.css` visual design and responsive layout
-- `app.js` prototype interactions
+- `index.html` — desktop app structure
+- `styles.css` — responsive Liquid Glass-inspired styling
+- `app.js` — demo interactions, queue, local preferences and library
