@@ -44,7 +44,9 @@ function createWindow() {
   });
 
   mainWindow.webContents.on("will-navigate", (event, url) => {
-    if (url !== localEntry && !url.startsWith("file://")) {
+    const target = new URL(url);
+    const expected = new URL(localEntry);
+    if (target.protocol !== "file:" || target.pathname !== expected.pathname) {
       event.preventDefault();
       if (isSafeExternalUrl(url)) shell.openExternal(url);
     }
