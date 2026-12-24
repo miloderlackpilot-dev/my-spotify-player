@@ -1,0 +1,38 @@
+{
+  "name": "sonora",
+  "version": "0.2.0",
+  "description": "SONORA desktop music companion",
+  "main": "electron/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "test": "node --check app.js && node --check electron/main.cjs && node --check electron/preload.cjs",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win nsis portable",
+    "dist:win:installer": "electron-builder --win nsis",
+    "dist:win:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "dev.miloderlackpilot.sonora",
+    "productName": "SONORA",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": ["index.html", "styles.css", "app.js", "electron/**/*", "package.json"],
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
